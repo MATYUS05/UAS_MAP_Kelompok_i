@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "716079957210",
+    "project_id": "fitmate-be502",
+    "storage_bucket": "fitmate-be502.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:716079957210:android:2e64cb5aa0839aa55111e3",
+        "android_client_info": {
+          "package_name": "com.uas.uas_map_kelompok_i"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0G7mf4pwqDI_tQoQ03j1jhH02mgn8txc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
