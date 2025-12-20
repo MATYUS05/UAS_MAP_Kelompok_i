@@ -85,15 +85,7 @@ fun ScheduleItemCard(
 
             if (schedule.status == "Pribadi") {
 
-                IconButton(onClick = onEdit) {
-                    Icon(
-                        Icons.Default.Edit,
-                        contentDescription = "Edit",
-                        tint = Color.Gray
-                    )
-                }
-
-                IconButton(onClick = onDelete) {
+            IconButton(onClick = onDelete) {
                     Icon(
                         Icons.Default.Delete,
                         contentDescription = "Hapus",

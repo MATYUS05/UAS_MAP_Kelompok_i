@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -33,7 +34,8 @@ fun EditPartnerSheet(
     onSave: (PartnerPost) -> Unit
 ) {
     var sport by remember { mutableStateOf(post.sport) }
-    var maxParticipants by remember { mutableStateOf(post.maxParticipants.toString()) }
+    val maxParticipants = post.maxParticipants.toString()
+
     var autoJoin by remember { mutableStateOf(post.autoJoin) }
     val scheduleParts = post.schedule.split(",")
     var selectedDate by remember { mutableStateOf(scheduleParts.getOrElse(0) { "" }.trim()) }
@@ -125,10 +127,28 @@ fun EditPartnerSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
-                value = maxParticipants, onValueChange = { maxParticipants = it },
-                label = { Text("maksimal peserta") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+                value = "$maxParticipants Orang",
+                onValueChange = {},
+                enabled = false,
+                readOnly = true,
+                leadingIcon = { Icon(Icons.Default.Lock, null, tint = Color.Gray) }, // Kasih icon Gembok
+                label = { Text("maksimal peserta (Terkunci)") },
+                modifier = Modifier.fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    disabledContainerColor = Color(0xFFEEEEEE),
+                    disabledTextColor = Color.Gray,
+                    disabledBorderColor = Color.LightGray,
+                    disabledLabelColor = Color.Gray
+                )
             )
+            Text(
+                text = "*Kuota tidak dapat diubah setelah posting",
+                color = Color.Red,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+            )
+
             Spacer(modifier = Modifier.height(16.dp))
 
             Text("tipe join", fontWeight = FontWeight.Bold, fontSize = 14.sp)
@@ -148,7 +168,8 @@ fun EditPartnerSheet(
                             locationAddress = address,
                             latitude = latitude,
                             longitude = longitude,
-                            maxParticipants = maxParticipants.toIntOrNull() ?: post.maxParticipants,
+                            // Pastikan pakai nilai lama, jangan ambil dari input
+                            maxParticipants = post.maxParticipants,
                             autoJoin = autoJoin,
                             note = if (autoJoin) "langsung join tanpa approval" else "perlu approval owner"
                         )
