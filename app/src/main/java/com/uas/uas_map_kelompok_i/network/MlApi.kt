@@ -19,7 +19,7 @@ interface MlApiService {
 
 object RetrofitClient {
     // Ganti pakai IPv4 laptop masing masing
-    private const val BASE_URL = "http://192.168.106.1:5000/"
+    private const val BASE_URL = ""
 
     val instance: MlApiService by lazy {
         Retrofit.Builder()
